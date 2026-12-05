@@ -1,0 +1,19 @@
+body {
+margin: 0;
+background: black;
+}
+
+.hero {
+height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+h1 {
+color: white;
+font-size: 70px;
+font-family: "Courier New", monospace;
+font-weight: normal;
+letter-spacing: 2px;
+}
