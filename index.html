@@ -2,7 +2,9 @@
 <html lang="ja">
 
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Null logos</title>
@@ -13,9 +15,29 @@
 
 <body>
 
-<div class="cart-icon">
+<!-- オーバーレイ -->
 
-<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+<div class="overlay"></div>
+
+<!-- ヘッダー -->
+
+<header>
+
+<div class="menu-btn">
+
+☰
+
+</div>
+
+<h2 class="logo-small">
+
+Null logos
+
+</h2>
+
+<div class="cart-btn">
+
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none">
 
 <path d="M6 6H21L19 14H8L6 6Z" stroke="black" stroke-width="1.5"/>
 
@@ -27,11 +49,43 @@
 
 </svg>
 
+<span id="cart-count">
+
+0
+
+</span>
+
 </div>
+
+</header>
+
+<!-- メニュー -->
+
+<nav class="side-menu">
+
+<button class="close-menu">
+
+✕
+
+</button>
+
+<a href="#">Home</a>
+
+<a href="#">Order History</a>
+
+<a href="#">Shipping</a>
+
+<a href="#">Contact</a>
+
+<a href="#">Terms</a>
+
+</nav>
+
+<!-- カート -->
 
 <div class="cart">
 
-<div class="cart-header">
+<div class="cart-top">
 
 <h2>Cart</h2>
 
@@ -43,19 +97,31 @@
 
 </div>
 
+<div class="cart-items">
+
 <div class="cart-item">
 
 <img src="shirt.PNG">
 
 <div>
 
-<p>Seahorse</p>
+<h3>Seahorse</h3>
 
 <p>Size M</p>
 
 <p>¥7,000</p>
 
 </div>
+
+</div>
+
+</div>
+
+<div class="subtotal">
+
+<span>Subtotal</span>
+
+<span>¥7,000</span>
 
 </div>
 
@@ -67,33 +133,71 @@ Checkout
 
 </div>
 
+<!-- トップ -->
+
 <section class="hero">
 
-    <h1>Null logos</h1>
+<h1>
+
+Null logos
+
+</h1>
+
+<p>
+
+MINIMAL CLOTHING
+
+</p>
 
 </section>
 
+<!-- 商品 -->
+
 <section class="product">
 
-    <img src="shirt.PNG" alt="Seahorse">
+<div class="slider">
 
-    <div class="info">
+<img src="shirt.PNG" class="active">
 
-        <h2>Seahorse</h2>
+<img src="shirt2.PNG">
 
-        <p class="price">¥7,000</p>
+<img src="shirt3.PNG">
 
-        <p class="size">
-            Size M
-        </p>
+</div>
 
-        <button id="buy-btn">
+<div class="dots">
 
-BUY
+<span class="active"></span>
+
+<span></span>
+
+<span></span>
+
+</div>
+
+<h2>
+
+Seahorse
+
+</h2>
+
+<p class="price">
+
+¥7,000
+
+</p>
+
+<p>
+
+Size M
+
+</p>
+
+<button id="buy-btn">
+
+ADD TO CART
 
 </button>
-
-    </div>
 
 </section>
 
@@ -102,11 +206,3 @@ BUY
 </body>
 
 </html>
-
-<div class="cart-icon">
-
-<svg>・・・</svg>
-
-<span id="cart-count">0</span>
-
-</div>
