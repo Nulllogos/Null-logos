@@ -39,3 +39,17 @@ buyBtn.onclick=()=>{
     cart.classList.add("open");
 
 }
+
+const cartCount = document.querySelector("#cart-count");
+
+let count = 0;
+
+buyBtn.onclick = () => {
+
+    count++;
+
+    cartCount.textContent = count;
+
+    cart.classList.add("open");
+
+}
