@@ -43,22 +43,26 @@ body{
 
 .hero h1{
 
-    font-size:clamp(56px,10vw,110px);
+    font-size:clamp(42px,9vw,90px);
 
-    font-weight:300;
+    font-weight:200;
 
-    letter-spacing:10px;
+    letter-spacing:6px;
+
+    line-height:1.15;
+
 }
 
 .hero p{
 
-    margin-top:20px;
+    margin-top:18px;
 
-    letter-spacing:6px;
+    font-size:12px;
 
-    font-size:14px;
+    letter-spacing:8px;
 
-    opacity:.65;
+    opacity:.55;
+
 }
 
 .product{
@@ -78,14 +82,12 @@ body{
 
 .product img{
 
-    width:min(420px,85vw);
+    width:min(330px,80vw);
+
+    filter:drop-shadow(0 20px 30px rgba(0,0,0,.12));
 
     transition:.35s;
-}
 
-.product img:hover{
-
-    transform:scale(1.03);
 }
 
 .info{
@@ -113,7 +115,7 @@ body{
 
 button{
 
-    margin-top:40px;
+    margin-top:45px;
 
     background:black;
 
@@ -123,11 +125,14 @@ button{
 
     padding:18px 70px;
 
-    letter-spacing:4px;
+    letter-spacing:5px;
+
+    font-size:14px;
 
     cursor:pointer;
 
     transition:.3s;
+
 }
 
 button:hover{
@@ -137,4 +142,34 @@ button:hover{
     color:black;
 
     outline:2px solid black;
+
+}
+.scroll{
+
+    margin-top:120px;
+
+    font-size:12px;
+
+    letter-spacing:6px;
+
+    opacity:.4;
+
+    animation:float 2s infinite;
+
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(8px);
+}
+
+100%{
+transform:translateY(0px);
+}
+
 }
