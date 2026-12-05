@@ -294,3 +294,69 @@ button{
     width:100%;
 
 }
+
+   #close-cart{
+
+    background:none;
+
+    border:none;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    padding:0;
+
+    color:#000;
+
+}
+
+#close-cart:hover{
+
+    opacity:.5;
+
+}
+
+.cart-item{
+
+    display:flex;
+
+    gap:18px;
+
+    align-items:center;
+
+}
+
+.cart-item img{
+
+    width:70px;
+
+}
+
+#cart-count{
+
+    position:absolute;
+
+    top:-8px;
+
+    right:-8px;
+
+    width:18px;
+
+    height:18px;
+
+    border-radius:50%;
+
+    background:black;
+
+    color:white;
+
+    font-size:10px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
