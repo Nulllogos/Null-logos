@@ -1,8 +1,16 @@
 const hero = document.querySelector(".hero");
 
-window.addEventListener("scroll", () => {
+const cart = document.querySelector(".cart");
 
-    if(window.scrollY > 30){
+const cartIcon = document.querySelector(".cart-icon");
+
+const closeCart = document.querySelector("#close-cart");
+
+const buyBtn = document.querySelector("#buy-btn");
+
+window.addEventListener("scroll",()=>{
+
+    if(window.scrollY>30){
 
         hero.classList.add("hide");
 
@@ -13,3 +21,21 @@ window.addEventListener("scroll", () => {
     }
 
 });
+
+cartIcon.onclick=()=>{
+
+    cart.classList.add("open");
+
+}
+
+closeCart.onclick=()=>{
+
+    cart.classList.remove("open");
+
+}
+
+buyBtn.onclick=()=>{
+
+    cart.classList.add("open");
+
+}
