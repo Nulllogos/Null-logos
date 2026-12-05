@@ -4,6 +4,8 @@ window.addEventListener("scroll", () => {
 
     const scroll = window.scrollY;
 
-    hero.style.opacity = 1 - scroll / 400;
+    hero.style.transform = `translateY(-${scroll}px)`;
+
+    hero.style.opacity = 1 - scroll / 300;
 
 });
