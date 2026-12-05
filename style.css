@@ -32,6 +32,8 @@ body{
 
     align-items:center;
 
+    overflow: hidden;
+
 }
 
 .hero h1{
