@@ -1,3 +1,7 @@
+/* =======================
+   Null logos v4
+======================= */
+
 *{
     margin:0;
     padding:0;
@@ -9,12 +13,46 @@ html{
 }
 
 body{
-    font-family:"Helvetica Neue",Arial,sans-serif;
-    background:#000;
-    color:white;
+    font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    background:#ffffff;
+    color:#000;
 }
 
+/* ---------- TOP ---------- */
+
 .hero{
+
+    height:100vh;
+
+    background:#000;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.hero h1{
+
+    color:white;
+
+    font-weight:200;
+
+    font-size:clamp(55px,10vw,120px);
+
+    letter-spacing:8px;
+
+    text-align:center;
+
+}
+
+/* ---------- PRODUCT ---------- */
+
+.product{
+
+    background:#fff;
 
     min-height:100vh;
 
@@ -26,108 +64,73 @@ body{
 
     align-items:center;
 
-    text-align:center;
+    padding:100px 25px;
 
-    background:
-    linear-gradient(
-        180deg,
-        #000000 0%,
-        #050505 35%,
-        #151515 70%,
-        #ffffff 100%
-    );
-
-    padding:40px;
-
-}
-
-.hero h1{
-
-    font-size:clamp(42px,9vw,90px);
-
-    font-weight:200;
-
-    letter-spacing:6px;
-
-    line-height:1.15;
-
-}
-
-.hero p{
-
-    margin-top:18px;
-
-    font-size:12px;
-
-    letter-spacing:8px;
-
-    opacity:.55;
-
-}
-
-.product{
-
-    background:white;
-
-    color:black;
-
-    display:flex;
-
-    flex-direction:column;
-
-    align-items:center;
-
-    padding:140px 30px;
 }
 
 .product img{
 
-    width:min(330px,80vw);
-
-    filter:drop-shadow(0 20px 30px rgba(0,0,0,.12));
+    width:min(340px,85vw);
 
     transition:.35s;
 
 }
 
+.product img:hover{
+
+    transform:scale(1.02);
+
+}
+
 .info{
 
-    margin-top:70px;
+    margin-top:55px;
 
     text-align:center;
+
 }
 
 .info h2{
 
-    font-size:36px;
+    font-size:50px;
 
     font-weight:300;
 
-    margin-bottom:15px;
+    margin-bottom:25px;
+
 }
 
 .price{
 
-    font-size:30px;
+    font-size:38px;
 
     margin-bottom:30px;
+
+}
+
+.size{
+
+    font-size:20px;
+
+    letter-spacing:2px;
+
+    margin-bottom:45px;
+
 }
 
 button{
 
-    margin-top:45px;
+    background:#000;
 
-    background:black;
-
-    color:white;
+    color:#fff;
 
     border:none;
 
-    padding:18px 70px;
+    padding:18px 80px;
+
+    font-size:15px;
 
     letter-spacing:5px;
-
-    font-size:14px;
 
     cursor:pointer;
 
@@ -137,39 +140,48 @@ button{
 
 button:hover{
 
-    background:white;
+    background:#fff;
 
-    color:black;
+    color:#000;
 
-    outline:2px solid black;
-
-}
-.scroll{
-
-    margin-top:120px;
-
-    font-size:12px;
-
-    letter-spacing:6px;
-
-    opacity:.4;
-
-    animation:float 2s infinite;
+    outline:2px solid #000;
 
 }
 
-@keyframes float{
+/* ---------- SMARTPHONE ---------- */
 
-0%{
-transform:translateY(0px);
+@media (max-width:768px){
+
+.hero h1{
+
+    font-size:58px;
+
+    letter-spacing:5px;
+
 }
 
-50%{
-transform:translateY(8px);
+.info h2{
+
+    font-size:34px;
+
 }
 
-100%{
-transform:translateY(0px);
+.price{
+
+    font-size:28px;
+
+}
+
+.product{
+
+    padding:80px 20px;
+
+}
+
+button{
+
+    width:220px;
+
 }
 
 }
