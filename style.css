@@ -222,3 +222,75 @@ button{
     margin-top:100vh;
 
 }
+
+/* ---------- CART ---------- */
+
+.cart-icon{
+
+    position:fixed;
+
+    top:25px;
+
+    right:25px;
+
+    font-size:26px;
+
+    cursor:pointer;
+
+    z-index:100;
+
+}
+
+.cart{
+
+    position:fixed;
+
+    top:0;
+
+    right:-340px;
+
+    width:320px;
+
+    height:100vh;
+
+    background:white;
+
+    box-shadow:-5px 0 20px rgba(0,0,0,.12);
+
+    padding:35px;
+
+    transition:.35s;
+
+    z-index:99;
+
+}
+
+.cart.open{
+
+    right:0;
+
+}
+
+.cart-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:40px;
+
+}
+
+.cart-item{
+
+    margin-bottom:40px;
+
+}
+
+.checkout{
+
+    width:100%;
+
+}
