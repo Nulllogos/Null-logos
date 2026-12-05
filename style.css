@@ -15,12 +15,15 @@ body{
 }
 
 .hero{
-    height:100vh;
+
+    min-height:100vh;
 
     display:flex;
+
     flex-direction:column;
 
     justify-content:center;
+
     align-items:center;
 
     text-align:center;
@@ -28,11 +31,14 @@ body{
     background:
     linear-gradient(
         180deg,
-        #000 0%,
-        #090909 45%,
-        #1b1b1b 70%,
+        #000000 0%,
+        #050505 35%,
+        #151515 70%,
         #ffffff 100%
     );
+
+    padding:40px;
+
 }
 
 .hero h1{
