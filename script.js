@@ -2,10 +2,14 @@ const hero = document.querySelector(".hero");
 
 window.addEventListener("scroll", () => {
 
-    const scroll = window.scrollY;
+    if(window.scrollY > 80){
 
-    hero.style.transform = `translateY(-${scroll}px)`;
+        hero.classList.add("hide");
 
-    hero.style.opacity = 1 - scroll / 300;
+    }else{
+
+        hero.classList.remove("hide");
+
+    }
 
 });
