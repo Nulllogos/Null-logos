@@ -1,133 +1,92 @@
-/* 全体の基本設定 */
+@import url('https://fonts.googleapis.com/css2?family=Shantell+Sans:ital,wght@1,300&family=Zen+Kurenaido&display=swap');
+
+/* 全体の世界観：無機質な黒じゃなく、少しインクがにじんだような紙、または退廃的な白・黒 */
 body {
   margin: 0;
   height: 100vh;
   overflow: hidden;
-  background-color: #121217;
-  /* ダークな方眼紙（グリッド）背景 */
-  background-image: 
-    linear-gradient(rgba(184, 255, 218, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(184, 255, 218, 0.08) 1px, transparent 1px);
-  background-size: 30px 30px;
-  color: #b8ffda;
-  font-family: "Courier New", "Hiragino Maru Gothic ProN", monospace;
-  cursor: crosshair;
-  transition: filter 0.25s ease;
+  background-color: #e8e6e1; /* 古い紙や石膏みたいな退廃的な色 */
+  /* 細かい手描き風のドット方眼 */
+  background-image: radial-gradient(#b5b0a1 1px, transparent 1px);
+  background-size: 20px 20px;
+  font-family: 'Zen Kurenaido', 'Courier New', sans-serif; /* 手書き風フォント！ */
+  color: #2b2b2b;
 }
 
-/* 画面全体のブラウン管・走査線エフェクト */
-body::after {
-  content: "";
-  position: fixed;
-  top: 0; left: 0; width: 100%; height: 100%;
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(0, 0, 0, 0.25) 0px,
-    rgba(0, 0, 0, 0.25) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-  pointer-events: none;
-  z-index: 9999;
-}
-
-/* 画面反転バグモード */
-body.glitch-mode {
-  filter: invert(1) hue-rotate(180deg);
-}
-
-/* ドラッグできる全パーツの共通設定 */
-.sticker {
+/* ドラッグできる要素の共通スタイル（手描き風の枠線） */
+.draggable {
   position: absolute;
-  user-select: none;
   cursor: grab;
-  transition: transform 0.15s;
+  user-select: none;
+  transition: transform 0.1s;
 }
-
-.sticker:active {
+.draggable:active {
   cursor: grabbing;
 }
 
-/* ふわふわ浮遊アニメーション */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-14px); }
+/* スケッチ風ボックス */
+.sketchy-box {
+  background: #fffdf9;
+  border: 2px dashed #2b2b2b;
+  padding: 12px 18px;
+  font-size: 14px;
+  box-shadow: 3px 3px 0px rgba(0,0,0,0.8);
 }
 
-.floating {
-  animation: float 3.5s ease-in-out infinite;
+/* イラストフレーム風 */
+.illustration-frame {
+  background: #fffdf9;
+  border: 2px solid #2b2b2b;
+  padding: 8px 8px 25px 8px;
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.8);
 }
-
-/* 左上のターミナル風ボックス */
-.terminal-box {
-  border: 1px solid #b8ffda;
-  background: rgba(18, 18, 23, 0.85);
-  padding: 10px 14px;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-/* マスキングテープ風 */
-.tape {
-  background: rgba(255, 105, 180, 0.85);
-  color: #121217;
-  padding: 6px 22px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.4);
-}
-
-/* 切り抜きメモ風 */
-.memo {
-  background: #f4f1ea;
-  color: #1a1a1a;
-  border: 2px solid #b8ffda;
-  padding: 15px;
-  max-width: 210px;
-  font-size: 13px;
-  line-height: 1.6;
-  box-shadow: 5px 5px 0px rgba(184, 255, 218, 0.2);
-}
-
-/* ポラロイド写真風 */
-.polaroid {
-  background: #e8e8e8;
-  color: #111;
-  padding: 10px 10px 25px 10px;
-  text-align: center;
-  font-size: 11px;
-  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.6);
-}
-
-.photo-box {
-  width: 140px;
-  height: 140px;
-  background: radial-gradient(circle, #333, #000);
+.sketch-img {
+  width: 180px;
+  height: 180px;
+  background: #f0eee6;
+  border: 1px solid #ccc;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 50px;
-  margin-bottom: 8px;
+  font-size: 12px;
+  color: #777;
+}
+.sketch-caption {
+  margin: 6px 0 0 0;
+  font-size: 11px;
+  text-align: center;
 }
 
-/* 文字化けボタン */
-.glitch-btn {
-  border: 1px dashed #ff77aa;
-  color: #ff77aa;
+/* 手書きメモ風テキスト */
+.text-memo {
+  background: #fff;
+  border: 1px solid #2b2b2b;
+  padding: 15px;
+  max-width: 240px;
+  font-size: 16px;
+  line-height: 1.5;
+  box-shadow: 2px 5px 0px rgba(0,0,0,0.15);
+}
+
+/* スタンプ風リンク */
+.link-stamp {
+  background: #2b2b2b;
+  color: #fff;
   padding: 8px 16px;
-  background: rgba(0, 0, 0, 0.7);
+  font-size: 14px;
+  letter-spacing: 2px;
 }
 
-/* 下部のログメッセージ窓 */
-#log-window {
+/* 下部のニュース帯 */
+.news-ticker {
   position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  border: 1px solid #b8ffda;
-  background: #09090c;
-  padding: 10px 24px;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #2b2b2b;
+  color: #fffdf9;
+  padding: 8px 15px;
   font-size: 13px;
   letter-spacing: 1px;
-  z-index: 1000;
+  box-sizing: border-box;
 }
