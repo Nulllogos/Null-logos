@@ -1,121 +1,93 @@
-// =========================
-// Null logos v9
-// =========================
+// 1. ブラウザで電子音を鳴らす関数
+function playSynthSound(freq) {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AudioCtx();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
 
-const overlay = document.querySelector(".overlay");
+  osc.type = 'sawtooth'; // ちょっとレトロでザラッとした音
+  osc.frequency.setValueAtTime(freq, ctx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(freq * 0.6, ctx.currentTime + 0.18);
 
-// Menu
-const menu = document.querySelector(".side-menu");
-const menuBtn = document.querySelector(".menu-btn");
-const closeMenu = document.querySelector(".close-menu");
+  gain.gain.setValueAtTime(0.08, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
 
-// Cart
-const cart = document.querySelector(".cart");
-const cartBtn = document.querySelector(".cart-btn");
-const closeCart = document.querySelector("#close-cart");
-const cartItemsContainer = document.querySelector("#cart-items");
-const subtotalPrice = document.querySelector("#subtotal-price");
-
-// Buy
-const buyBtn = document.querySelector("#buy-btn");
-const cartCount = document.querySelector("#cart-count");
-
-let count = 0;
-const itemPrice = 7000;
-
-// --------------------
-// Menu & Cart 開閉
-// --------------------
-function closeAll() {
-  menu.classList.remove("open");
-  cart.classList.remove("open");
-  overlay.classList.remove("show");
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start();
+  osc.stop(ctx.currentTime + 0.18);
 }
 
-menuBtn.onclick = () => {
-  menu.classList.add("open");
-  overlay.classList.add("show");
-};
-
-cartBtn.onclick = () => {
-  cart.classList.add("open");
-  overlay.classList.add("show");
-};
-
-closeMenu.onclick = closeAll;
-closeCart.onclick = closeAll;
-overlay.onclick = closeAll;
-
-// --------------------
-// カート追加・表示更新
-// --------------------
-function updateCart() {
-  cartCount.textContent = count;
-  const total = count * itemPrice;
-  subtotalPrice.textContent = `¥${total.toLocaleString()}`;
-
-  if (count === 0) {
-    cartItemsContainer.innerHTML = `<p class="empty-msg">カートは空です</p>`;
-  } else {
-    cartItemsContainer.innerHTML = `
-      <div class="cart-item">
-        <img src="shirt.PNG" alt="Seahorse">
-        <div>
-          <h3>Seahorse</h3>
-          <p>size : M × ${count}</p>
-          <p>¥${total.toLocaleString()}</p>
-        </div>
-      </div>
-    `;
-  }
+// 2. 画面下のログ窓に文字をタイプライター風に表示する関数
+const logWindow = document.getElementById('log-window');
+function updateLog(text) {
+  logWindow.textContent = "> " + text;
 }
 
-buyBtn.onclick = () => {
-  count++;
-  updateCart();
-  cart.classList.add("open");
-  overlay.classList.add("show");
-};
+// 3. すべてのステッカーを「ドラッグ移動」＆「クリック反応」させる
+const stickers = document.querySelectorAll('.sticker');
+let topZIndex = 10;
 
-// --------------------
-// 画像スライダー（ドット＆横スワイプ）
-// --------------------
-const slider = document.querySelector("#slider");
-const images = document.querySelectorAll(".slider img");
-const dots = document.querySelectorAll(".dots span");
-let current = 0;
+stickers.forEach(sticker => {
+  let isDragging = false;
+  let hasMoved = false;
+  let offsetX = 0;
+  let offsetY = 0;
 
-function showImage(index) {
-  images.forEach(img => img.classList.remove("active"));
-  dots.forEach(dot => dot.classList.remove("active"));
-  images[index].classList.add("active");
-  dots[index].classList.add("active");
-}
+  sticker.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    hasMoved = false;
+    topZIndex++;
+    sticker.style.zIndex = topZIndex;
 
-dots.forEach((dot, index) => {
-  dot.onclick = () => {
-    current = index;
-    showImage(current);
-  };
+    offsetX = e.clientX - sticker.offsetLeft;
+    offsetY = e.clientY - sticker.offsetTop;
+  });
+
+  document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    hasMoved = true;
+    sticker.style.left = (e.clientX - offsetX) + 'px';
+    sticker.style.top = (e.clientY - offsetY) + 'px';
+  });
+
+  document.addEventListener('mouseup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+
+    // ドラッグではなく「クリック」だったときだけ音とメッセージを発動！
+    if (!hasMoved) {
+      const freq = Number(sticker.dataset.sound) || 440;
+      const msg = sticker.dataset.msg || "？？？";
+      playSynthSound(freq);
+      updateLog(msg);
+
+      // 目玉をクリックしたときだけ画面の色を反転バグさせる
+      if (sticker.id === 'glitch-eye') {
+        document.body.classList.toggle('glitch-mode');
+      }
+    }
+  });
 });
 
-// スマホでの横スワイプ操作
-let startX = 0;
-slider.addEventListener("touchstart", (e) => {
-  startX = e.touches[0].clientX;
-});
+// 4. おまけ：マウスを動かすと謎の軌跡（トレイル）がふわっと残る仕掛け
+document.addEventListener('mousemove', (e) => {
+  if (Math.random() > 0.3) return; // 粒子の量を調整
+  const spark = document.createElement('div');
+  spark.textContent = ['✦', '・', '×', '░'][Math.floor(Math.random() * 4)];
+  spark.style.position = 'fixed';
+  spark.style.left = e.clientX + 'px';
+  spark.style.top = e.clientY + 'px';
+  spark.style.color = '#ff77aa';
+  spark.style.fontSize = '12px';
+  spark.style.pointerEvents = 'none';
+  spark.style.transition = 'opacity 0.6s, transform 0.6s';
+  document.body.appendChild(spark);
 
-slider.addEventListener("touchend", (e) => {
-  const endX = e.changedTouches[0].clientX;
-  const diff = startX - endX;
+  requestAnimationFrame(() => {
+    spark.style.opacity = '0';
+    spark.style.transform = 'translateY(-15px)';
+  });
 
-  if (diff > 40) {
-    // 左にスワイプ（次の画像）
-    current = (current + 1) % images.length;
-    showImage(current);
-  } else if (diff < -40) {
-    // 右にスワイプ（前の画像）
-    current = (current - 1 + images.length) % images.length;
-    showImage(current);
-  }
+  setTimeout(() => spark.remove(), 600);
 });
