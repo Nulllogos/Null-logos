@@ -2,50 +2,38 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>???_ARCHIVE_2026</title>
-  <!-- ここでCSSファイルを読み込む -->
+  <title>落書きの海</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- 左上の電波受信ステータス（クリックで音＆メッセージ） -->
-  <div class="sticker terminal-box" style="top: 30px; left: 30px;" data-sound="880" data-msg="受信感度：異常ナシ（でも何かがおかしい）">
-    SIGNAL: ████░░ 44.1kHz<br>
-    [DRAG OR CLICK ME]
+  <!-- 手描き風のナビや飾り -->
+  <div class="draggable sketchy-box" style="top: 50px; left: 80px; transform: rotate(-3deg);">
+    <span>← click & drag</span><br>
+    ▼ 独り言ログ
   </div>
 
-  <!-- 不気味な目玉（クリックで画面が反転バグ！） -->
-  <div class="sticker floating" id="glitch-eye" style="top: 30%; left: 45%; font-size: 85px;" data-sound="220" data-msg="見ツカッタ">
-    👁️
+  <!-- 鉛筆画のイラストやGIFの代わりの枠（ここに自分の絵の画像を入れられるよ！） -->
+  <div class="draggable illustration-frame" style="top: 120px; left: 350px; transform: rotate(4deg);">
+    <div class="sketch-img">✍️ (ここに落書き画像)</div>
+    <p class="sketch-caption">zone_01.png</p>
   </div>
 
-  <!-- ピンクのマスキングテープ風ラベル -->
-  <div class="sticker tape" style="top: 15%; right: 15%; transform: rotate(8deg);" data-sound="1100" data-msg="★ 立ち入り禁止エリア ★">
-    ★ MY BRAIN ARCHIVE ★
+  <!-- 手書き風のポエム・文字パーツ -->
+  <div class="draggable text-memo" style="top: 320px; left: 120px; transform: rotate(-2deg);">
+    誰もいない部屋で、ずっと遠くの電波を探している。
   </div>
 
-  <!-- 落書きメモ -->
-  <div class="sticker memo" style="top: 45%; left: 15%; transform: rotate(-4deg);" data-sound="660" data-msg="メモを動かしたね？">
-    <b>【実験記録 01】</b><br>
-    この画面にあるものは全部ドラッグして動かせるよ。<br>
-    クリックすると変な音も鳴る🕯️
+  <!-- 謎のリンクやアイコン -->
+  <div class="draggable link-stamp" style="bottom: 150px; right: 250px; transform: rotate(6deg);">
+    [ enter... ]
   </div>
 
-  <!-- ポラロイド風枠（自分の画像を入れるときはimgタグに変えてね） -->
-  <div class="sticker polaroid" style="bottom: 18%; right: 18%; transform: rotate(-6deg);" data-sound="440" data-msg="2026年の標本データ">
-    <div class="photo-box">🦇</div>
-    <span>specimen_00.png</span>
+  <!-- 下部のニュース・更新情報風スペース -->
+  <div class="news-ticker">
+    <span>NEWS: 2026.12.06 世界の端っこを更新しました。 ── 誰にも見つかりませんように。</span>
   </div>
 
-  <!-- 文字化け風ボタン -->
-  <div class="sticker glitch-btn" style="bottom: 20%; left: 35%; transform: rotate(3deg);" data-sound="150" data-msg="縺薙?繝壹?繧ｸ縺ｯ蟄伜惠縺励∪縺帙ｓ">
-    繝ｭ繧ｰ繧､繝ｳ ➔
-  </div>
-
-  <!-- 画面下に浮かび上がるログ窓 -->
-  <div id="log-window">> 待機中...</div>
-
-  <!-- ここでJSファイルを読み込む -->
   <script src="script.js"></script>
 </body>
 </html>
