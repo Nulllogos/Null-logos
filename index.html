@@ -2,87 +2,50 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Null logos</title>
+  <title>???_ARCHIVE_2026</title>
+  <!-- ここでCSSファイルを読み込む -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- 背景のうす暗いオーバーレイ -->
-  <div class="overlay"></div>
-
-  <!-- トップ（黒画面） -->
-  <section class="hero">
-    <h1>Null logos</h1>
-    <p>MINIMAL CLOTHING</p>
-  </section>
-
-  <!-- ヘッダー（スクロールで上部に固定） -->
-  <header>
-    <div class="menu-btn">☰</div>
-    <h2 class="logo-small">Null logos</h2>
-    <div class="cart-btn">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-        <path d="M6 6H21L19 14H8L6 6Z" stroke="black" stroke-width="1.5"/>
-        <circle cx="9" cy="19" r="1.2" fill="black"/>
-        <circle cx="18" cy="19" r="1.2" fill="black"/>
-        <path d="M3 4H5L6 6" stroke="black" stroke-width="1.5"/>
-      </svg>
-      <span id="cart-count">0</span>
-    </div>
-  </header>
-
-  <!-- 左サイドメニュー -->
-  <nav class="side-menu">
-    <button class="close-menu">✕</button>
-    <a href="#">注文履歴</a>
-    <a href="#">お届け先情報</a>
-    <a href="#">お支払い方法</a>
-    <a href="#">お問い合わせ</a>
-  </nav>
-
-  <!-- 右カートメニュー -->
-  <div class="cart">
-    <div class="cart-top">
-      <h2>Cart</h2>
-      <button id="close-cart">✕</button>
-    </div>
-
-    <div class="cart-items" id="cart-items">
-      <p class="empty-msg">カートは空です</p>
-    </div>
-
-    <div class="subtotal">
-      <span>合計</span>
-      <span id="subtotal-price">¥0</span>
-    </div>
-
-    <button class="checkout">BUY</button>
+  <!-- 左上の電波受信ステータス（クリックで音＆メッセージ） -->
+  <div class="sticker terminal-box" style="top: 30px; left: 30px;" data-sound="880" data-msg="受信感度：異常ナシ（でも何かがおかしい）">
+    SIGNAL: ████░░ 44.1kHz<br>
+    [DRAG OR CLICK ME]
   </div>
 
-  <!-- 商品一覧 -->
-  <main class="products">
-    <section class="product">
-      <div class="slider" id="slider">
-        <img src="shirt.PNG" class="active" alt="Seahorse front">
-        <img src="shirt2.jpg" alt="Seahorse back">
-        <img src="shirt3.jpg" alt="Seahorse detail">
-      </div>
+  <!-- 不気味な目玉（クリックで画面が反転バグ！） -->
+  <div class="sticker floating" id="glitch-eye" style="top: 30%; left: 45%; font-size: 85px;" data-sound="220" data-msg="見ツカッタ">
+    👁️
+  </div>
 
-      <div class="dots">
-        <span class="active"></span>
-        <span></span>
-        <span></span>
-      </div>
+  <!-- ピンクのマスキングテープ風ラベル -->
+  <div class="sticker tape" style="top: 15%; right: 15%; transform: rotate(8deg);" data-sound="1100" data-msg="★ 立ち入り禁止エリア ★">
+    ★ MY BRAIN ARCHIVE ★
+  </div>
 
-      <h2>Seahorse</h2>
-      <p class="price">¥7,000</p>
-      <p class="size">Size M</p>
+  <!-- 落書きメモ -->
+  <div class="sticker memo" style="top: 45%; left: 15%; transform: rotate(-4deg);" data-sound="660" data-msg="メモを動かしたね？">
+    <b>【実験記録 01】</b><br>
+    この画面にあるものは全部ドラッグして動かせるよ。<br>
+    クリックすると変な音も鳴る🕯️
+  </div>
 
-      <button id="buy-btn">カート</button>
-    </section>
-  </main>
+  <!-- ポラロイド風枠（自分の画像を入れるときはimgタグに変えてね） -->
+  <div class="sticker polaroid" style="bottom: 18%; right: 18%; transform: rotate(-6deg);" data-sound="440" data-msg="2026年の標本データ">
+    <div class="photo-box">🦇</div>
+    <span>specimen_00.png</span>
+  </div>
 
+  <!-- 文字化け風ボタン -->
+  <div class="sticker glitch-btn" style="bottom: 20%; left: 35%; transform: rotate(3deg);" data-sound="150" data-msg="縺薙?繝壹?繧ｸ縺ｯ蟄伜惠縺励∪縺帙ｓ">
+    繝ｭ繧ｰ繧､繝ｳ ➔
+  </div>
+
+  <!-- 画面下に浮かび上がるログ窓 -->
+  <div id="log-window">> 待機中...</div>
+
+  <!-- ここでJSファイルを読み込む -->
   <script src="script.js"></script>
 </body>
 </html>
